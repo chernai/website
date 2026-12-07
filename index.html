@@ -132,7 +132,7 @@
   <script>
     // ----------------------------------------------------------------
     // POSTS — newest first. To add a video, paste a new line at the TOP.
-    // Only the latest 20 are shown.
+    // Only the latest 10 are shown.
     //   id:      the YouTube video ID (the part after v= or youtu.be/)
     //   date:    'YYYY-MM-DD'
     //   thumb:   optional custom thumbnail (e.g. 'images/x.jpg');
@@ -148,12 +148,10 @@
         title: 'Ikigai Is Not What You Think (Finding Purpose After Retirement)' },
       { id: 'PHTKDT9FQ9U', date: '2026-11-04', channel: 'Midlife Brain Project',
         title: 'Aging Without Children in Singapore: Who Will Take Care of Us?',
-        thumb: 'images/childless-millennials.jpg' },
-      { id: 'jE3r3IwtatA', date: '2026-10-31', channel: 'Midlife Brain Project',
-        title: 'Menopause Brain Fog: Is It Permanent, or Early Dementia?' }
+        thumb: 'images/childless-millennials.jpg' }
     ];
 
-    var MAX_POSTS = 20;
+    var MAX_POSTS = 10;
 
     // ----------------------------------------------------------------
     // FEED RENDERING
@@ -175,33 +173,21 @@
       POSTS.slice(0, MAX_POSTS).forEach(function(post, i) {
         var thumb = post.thumb || ('https://i.ytimg.com/vi/' + post.id + '/maxresdefault.jpg');
         var title = escapeHtml(post.title);
+        // Order: date, title, (note), video thumbnail that opens YouTube.
+        // The divider between posts comes from CSS (.post + .post).
         html +=
           '<article class="post">' +
-            '<div class="player">' +
-              '<button class="poster" data-video-id="' + post.id + '" onclick="playVideo(this)" aria-label="Play ' + title + '">' +
-                '<img src="' + thumb + '" alt="" loading="' + (i === 0 ? 'eager' : 'lazy') + '" />' +
-              '</button>' +
-            '</div>' +
             '<p class="post-date">' + formatDate(post.date) + (i === 0 ? '<span class="post-new">New</span>' : '') + '</p>' +
             '<p class="post-title">' + title + '</p>' +
             (post.note ? '<p class="post-note">' + escapeHtml(post.note) + '</p>' : '') +
-            '<p class="post-meta">' + escapeHtml(post.channel) + ' &middot; ' +
-              '<a href="https://www.youtube.com/watch?v=' + post.id + '" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>' +
-            '</p>' +
+            '<div class="player">' +
+              '<a class="poster" href="https://www.youtube.com/watch?v=' + post.id + '" target="_blank" rel="noopener noreferrer" aria-label="Watch ' + title + ' on YouTube">' +
+                '<img src="' + thumb + '" alt="" loading="' + (i === 0 ? 'eager' : 'lazy') + '" />' +
+              '</a>' +
+            '</div>' +
           '</article>';
       });
       feed.innerHTML = html;
-    }
-
-    // Swap a thumbnail for the YouTube player when tapped
-    function playVideo(btn) {
-      var iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.videoId + '?autoplay=1';
-      iframe.title = btn.getAttribute('aria-label').replace(/^Play /, '');
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.allowFullscreen = true;
-      btn.replaceWith(iframe);
     }
 
     // ----------------------------------------------------------------

@@ -825,7 +825,12 @@ section:last-of-type {
   color: var(--color-accent-dark);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-top: 12px;
+}
+
+/* Divider between posts */
+.post + .post {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  padding-top: 28px;
 }
 
 .post-new {
@@ -866,9 +871,10 @@ section:last-of-type {
   text-decoration: underline;
 }
 
-/* 16:9 player box; shows the thumbnail until tapped */
+/* 16:9 thumbnail box; clicking it opens the video on YouTube */
 .player {
   position: relative;
+  margin-top: 14px;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-card);
   overflow: hidden;
@@ -885,6 +891,7 @@ section:last-of-type {
 }
 
 .poster {
+  display: block;
   position: absolute;
   inset: 0;
   width: 100%;
