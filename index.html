@@ -137,6 +137,8 @@
     //   date:    'YYYY-MM-DD'
     //   thumb:   optional custom thumbnail (e.g. 'images/x.jpg');
     //            leave out to use YouTube's own thumbnail
+    //   channel: 'Alex & Mark', 'Soma Clinic SG', 'Chinese Doc' or
+    //            'Midlife Brain Project' (picks the @handle shown)
     //   note:    optional one-line caption
     // ----------------------------------------------------------------
     var POSTS = [
@@ -154,6 +156,15 @@
     ];
 
     var MAX_POSTS = 10;
+
+    // YouTube handle shown under each title, keyed by the post's channel.
+    // The channel value in POSTS must match one of these names exactly.
+    var CHANNELS = {
+      'Alex & Mark':           'alexandmarksingapore',
+      'Soma Clinic SG':        'somaclinicsg',
+      'Chinese Doc':           'chinesedocsg',
+      'Midlife Brain Project': 'midlifebrainproject'
+    };
 
     // ----------------------------------------------------------------
     // FEED RENDERING
@@ -181,6 +192,7 @@
           '<article class="post">' +
             '<p class="post-date">' + formatDate(post.date) + (i === 0 ? '<span class="post-new">New</span>' : '') + '</p>' +
             '<p class="post-title">' + title + '</p>' +
+            (CHANNELS[post.channel] ? '<p class="post-meta post-handle"><a href="https://www.youtube.com/@' + CHANNELS[post.channel] + '" target="_blank" rel="noopener noreferrer">@' + CHANNELS[post.channel] + '</a></p>' : '') +
             (post.note ? '<p class="post-note">' + escapeHtml(post.note) + '</p>' : '') +
             '<div class="player">' +
               '<a class="poster" href="https://www.youtube.com/watch?v=' + post.id + '" target="_blank" rel="noopener noreferrer" aria-label="Watch ' + title + ' on YouTube">' +

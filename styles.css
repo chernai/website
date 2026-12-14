@@ -871,6 +871,15 @@ section:last-of-type {
   text-decoration: underline;
 }
 
+/* @handle under the title: plain until hovered */
+.post-handle a {
+  text-decoration: none;
+}
+
+.post-handle a:hover {
+  text-decoration: underline;
+}
+
 /* 16:9 thumbnail box; clicking it opens the video on YouTube */
 .player {
   position: relative;
